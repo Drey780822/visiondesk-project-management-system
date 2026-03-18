@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Admin Projects</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Admin</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header">
+						<div class="card-title">Project Definition</div>
+						<div class="toolbar">
+							<button class="btn primary" data-modal-open="projModal">New Project</button>
+							<div class="search"><span class="text-muted">🔎</span><input class="input" placeholder="Search projects" /></div>
+						</div>
+					</div>
+					<div class="card-body">
+						<div class="table-wrap">
+							<table class="table">
+								<thead><tr><th>Project</th><th>Owner</th><th>Milestones</th><th>Status</th><th>Due</th></tr></thead>
+								<tbody>
+									<tr><td>Website Revamp</td><td>Admin User</td><td>5</td><td><span class="badge info">In Progress</span></td><td>2025-11-30</td></tr>
+									<tr><td>Mobile App</td><td>Admin User</td><td>7</td><td><span class="badge warning">At Risk</span></td><td>2026-01-15</td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+
+				<div class="card mt-16">
+					<div class="card-header"><div class="card-title">Milestone Timeline</div></div>
+					<div class="card-body">
+						<div class="gantt">
+							<div class="row"><div class="cell">Website Revamp</div><div class="cell bars"><div class="bar" style="left:2%;width:30%"></div><div class="bar" style="left:36%;width:18%;background:linear-gradient(135deg,#ffcc66,#ff6b6b)"></div></div></div>
+							<div class="row"><div class="cell">Mobile App</div><div class="cell bars"><div class="bar" style="left:10%;width:22%"></div><div class="bar" style="left:35%;width:28%"></div></div></div>
+						</div>
+					</div>
+				</div>
+
+				<div id="projModal" class="modal-backdrop">
+					<div class="modal">
+						<div class="modal-header"><div>Create Project</div><button class="btn icon" data-modal-close="projModal">✕</button></div>
+						<div class="modal-body">
+							<form class="form-grid">
+								<div class="field"><label class="label">Name</label><input class="input" /></div>
+								<div class="field"><label class="label">Owner</label><input class="input" /></div>
+								<div class="field" style="grid-column:1/-1"><label class="label">Criteria</label><textarea class="textarea"></textarea></div>
+							</form>
+						</div>
+						<div class="modal-footer"><button class="btn" data-modal-close="projModal">Cancel</button><button class="btn primary">Create</button></div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.admin);</script>
+</body>
+</html> 

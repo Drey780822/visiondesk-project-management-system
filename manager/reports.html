@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Manager • Reports</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body class="app-shell">
+	<header class="navbar">
+		<div class="brand"><div class="logo"></div> Reports</div>
+		<div class="actions"></div>
+	</header>
+	<div class="main">
+		<aside class="sidebar"></aside>
+		<main class="content">
+			<div class="card">
+				<div class="card-header"><div class="card-title">Generate Report</div></div>
+				<div class="card-body">
+					<div class="form-grid">
+						<div class="field"><label class="label">Range</label><select class="select"><option>This week</option><option>This month</option><option>Last quarter</option></select></div>
+						<div class="field"><label class="label">Type</label><select class="select"><option>Performance</option><option>Utilization</option><option>Delivery</option></select></div>
+						<button class="btn primary" style="grid-column:1/-1">Generate</button>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>window.Shell?.initRolePage(window.Auth?.ROLES.manager);</script>
+</body>
+</html>
+

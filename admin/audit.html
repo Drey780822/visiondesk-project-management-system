@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Admin Audit Logs</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Admin</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header"><div class="card-title">Audit Logs</div><div class="toolbar"><div class="search"><span class="text-muted">🔎</span><input class="input" placeholder="Search logs" /></div></div></div>
+					<div class="card-body">
+						<table class="table"><thead><tr><th>Time</th><th>User</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead><tbody>
+						<tr><td>Now</td><td>Admin User</td><td>Updated</td><td>Task #123</td><td>Priority High</td></tr>
+						<tr><td>1h ago</td><td>Dev User</td><td>Commented</td><td>Task #119</td><td>Added retry logs</td></tr>
+						<tr><td>Yesterday</td><td>Admin User</td><td>Approved</td><td>Request #22</td><td>Enable dark mode</td></tr>
+						</tbody></table>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.admin);</script>
+</body>
+</html> 

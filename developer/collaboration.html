@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Dev Collaboration</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Developer</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header"><div class="card-title">Threads</div><div class="toolbar"><button class="btn">New Thread</button><div class="search"><span class="text-muted">🔎</span><input class="input" placeholder="Search threads" /></div></div></div>
+					<div class="card-body grid">
+						<div class="card"><div class="card-header"><div class="card-title">API Refactor Discussion</div></div><div class="card-body grid"><div class="badge">@DevB Can you review the error flow?</div><div class="badge info">@Admin Specs updated</div><form class="form-grid"><div class="field" style="grid-column:1/-1"><label class="label">Add reply</label><input class="input" placeholder="Use @ to tag" /></div><button class="btn primary">Post</button></form></div></div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.developer);</script>
+</body>
+</html> 

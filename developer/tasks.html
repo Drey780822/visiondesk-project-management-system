@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Dev Tasks</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Developer</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header"><div class="card-title">My Tasks</div><div class="toolbar"><button class="btn primary" data-modal-open="subTask">New Sub-task</button><div class="search"><span class="text-muted">🔎</span><input class="input" placeholder="Search" /></div></div></div>
+					<div class="card-body">
+						<table class="table"><thead><tr><th>Task</th><th>Status</th><th>Comments</th><th>Due</th><th></th></tr></thead><tbody>
+						<tr><td>Checkout flow</td><td><select class="select"><option>Not Started</option><option selected>In Progress</option><option>Blocked</option><option>Completed</option></select></td><td><button class="btn" data-modal-open="comments1">Open</button></td><td>2025-10-08</td><td><button class="btn success">Ready for Review</button></td></tr>
+						<tr><td>API Error handling</td><td><select class="select"><option selected>Not Started</option><option>In Progress</option><option>Blocked</option><option>Completed</option></select></td><td><button class="btn" data-modal-open="comments2">Open</button></td><td>2025-10-12</td><td><button class="btn success">Ready for Review</button></td></tr>
+						</tbody></table>
+					</div>
+				</div>
+
+				<div id="subTask" class="modal-backdrop"><div class="modal"><div class="modal-header"><div>Create Sub-task</div><button class="btn icon" data-modal-close="subTask">✕</button></div><div class="modal-body"><form class="form-grid"><div class="field"><label class="label">Parent Task</label><input class="input" /></div><div class="field"><label class="label">Title</label><input class="input" /></div><div class="field" style="grid-column:1/-1"><label class="label">Details</label><textarea class="textarea"></textarea></div></form></div><div class="modal-footer"><button class="btn" data-modal-close="subTask">Cancel</button><button class="btn primary">Submit for Approval</button></div></div></div>
+
+				<div id="comments1" class="modal-backdrop"><div class="modal"><div class="modal-header"><div>Comments: Checkout flow</div><button class="btn icon" data-modal-close="comments1">✕</button></div><div class="modal-body grid"><div class="badge">@DevB Please review edge cases</div><div class="badge info">Added logs for retries</div><form class="form-grid" style="grid-column:1/-1"><div class="field" style="grid-column:1/-1"><label class="label">Add comment</label><textarea class="textarea"></textarea></div><button class="btn primary">Post</button></form></div></div></div>
+				<div id="comments2" class="modal-backdrop"><div class="modal"><div class="modal-header"><div>Comments: API Error handling</div><button class="btn icon" data-modal-close="comments2">✕</button></div><div class="modal-body grid"><div class="badge">@DevA What about 429?</div><div class="badge info">Drafted retry policy</div><form class="form-grid" style="grid-column:1/-1"><div class="field" style="grid-column:1/-1"><label class="label">Add comment</label><textarea class="textarea"></textarea></div><button class="btn primary">Post</button></form></div></div></div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.developer);</script>
+</body>
+</html> 

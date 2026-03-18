@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Admin Workload</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Admin</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="grid cols-2">
+					<div class="card"><div class="card-header"><div class="card-title">Team Capacity</div></div><div class="card-body"><div class="progress"><div class="bar" style="width:72%"></div></div><div class="text-muted mt-8">72% utilized</div></div></div>
+					<div class="card"><div class="card-header"><div class="card-title">Allocation by Project</div></div><div class="card-body"><canvas id="wk1" width="360" height="160"></canvas></div></div>
+				</div>
+				<div class="card mt-16"><div class="card-header"><div class="card-title">Workload Table</div></div><div class="card-body">
+					<table class="table"><thead><tr><th>Developer</th><th>Assigned</th><th>In Progress</th><th>Due This Week</th></tr></thead><tbody>
+					<tr><td>Dev A</td><td>8</td><td>5</td><td>2</td></tr>
+					<tr><td>Dev B</td><td>6</td><td>3</td><td>1</td></tr>
+					<tr><td>Dev C</td><td>10</td><td>7</td><td>3</td></tr>
+					</tbody></table>
+				</div></div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/charts.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>
+		Shell.initRolePage(Auth.ROLES.admin);
+		Charts.barChart(document.getElementById('wk1'), [{label:'Web Revamp',value:14},{label:'Mobile',value:9},{label:'Portal',value:5}]);
+	</script>
+</body>
+</html> 

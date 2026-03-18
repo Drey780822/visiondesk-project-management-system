@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Project Management System</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+	<style>
+		.hero { position: relative; padding: 64px 16px 40px; overflow: hidden; }
+		.hero .title { font-size: 42px; font-weight: 800; letter-spacing: .3px; margin: 0 0 10px; }
+		.hero .subtitle { color: var(--muted); max-width: 780px; }
+		.shapes { position: absolute; inset: 0; pointer-events: none; }
+		.shape { position: absolute; border-radius: 20px; filter: blur(30px); opacity: .35; will-change: transform; }
+		.shape.s1 { width: 280px; height: 280px; background: radial-gradient(var(--accent), transparent 60%); top: -40px; left: -40px; }
+		.shape.s2 { width: 340px; height: 340px; background: radial-gradient(var(--primary), transparent 60%); bottom: -60px; right: -40px; }
+		.shape.s3 { width: 220px; height: 220px; background: radial-gradient(#3bd671, transparent 60%); top: 20%; right: 20%; }
+		.ctas { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+		.ctas a { text-decoration: none; }
+		.feature { background: linear-gradient(180deg, #161a34, #12162e); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }
+		.feature:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 20px 40px rgba(0,0,0,.45); }
+		.hero-canvas { position: absolute; inset: 0; opacity: .35; }
+		.footer { padding: 24px 16px; color: var(--muted); text-align: center; }
+		@media (max-width: 900px){ .ctas { grid-template-columns: 1fr; } .hero .title { font-size: 32px; } }
+	</style>
+</head>
+<body>
+	<header class="navbar">
+		<div class="brand"><div class="logo"></div> T&T VirtualDesk</div>
+		<div class="actions"><a class="btn ghost" href="/admin/login.html">Admin</a><a class="btn ghost" href="/manager/login.html">Manager</a><a class="btn ghost" href="/developer/login.html">Developer</a><a class="btn ghost" href="/client/login.html">Client</a></div>
+	</header>
+	<main class="content" style="max-width:1100px;margin:0 auto;">
+		<section class="hero">
+			<canvas id="heroFx" class="hero-canvas" width="1400" height="600"></canvas>
+			<div class="shapes"><div class="shape s1" data-parallax></div><div class="shape s2" data-parallax></div><div class="shape s3" data-parallax></div></div>
+			<h1 class="title">Organize, Track, and Deliver with Confidence</h1>
+			<p class="subtitle">T&T VirtualDesk is a modern, role-based project management experience for Admins, Developers, and Clients. Enjoy beautiful dashboards, real-time notifications, workload monitoring, and secure access — optimized for desktop and mobile.</p>
+			<div class="ctas">
+				<a href="/admin/login.html"><div class="feature"><div class="card-title">Admin Workspace</div><div class="text-muted">Tasks, users, reporting, workload, access, and audit.</div><div class="mt-8"><span class="btn primary">Enter Admin</span></div></div></a>
+				<a href="/manager/login.html"><div class="feature"><div class="card-title">Manager Workspace</div><div class="text-muted">Oversight, team coordination, approvals, performance, and reports.</div><div class="mt-8"><span class="btn primary">Enter Manager</span></div></div></a>
+				<a href="/developer/login.html"><div class="feature"><div class="card-title">Developer Workspace</div><div class="text-muted">My tasks, deliverables, collaboration, performance, visibility.</div><div class="mt-8"><span class="btn primary">Enter Developer</span></div></div></a>
+				<a href="/client/login.html"><div class="feature"><div class="card-title">Client Workspace</div><div class="text-muted">Project tracking, milestones, requests, reports, and feedback.</div><div class="mt-8"><span class="btn primary">Enter Client</span></div></div></a>
+			</div>
+		</section>
+
+		<section class="mt-16">
+			<div class="grid cols-3">
+				<div class="card"><div class="card-header"><div class="card-title">Visual Dashboards</div></div><div class="card-body">Gantt timelines, charts, and progress indicators help you see status at a glance.</div></div>
+				<div class="card"><div class="card-header"><div class="card-title">Collaboration</div></div><div class="card-body">Comment threads, tagging, approvals, and notifications keep everyone aligned.</div></div>
+				<div class="card"><div class="card-header"><div class="card-title">Mobile-Friendly</div></div><div class="card-body">Responsive layouts optimized for phones and desktops, with smooth interactions.</div></div>
+			</div>
+		</section>
+	</main>
+	<footer class="footer">© <span id="year"></span> T&T VirtualDesk • All rights reserved</footer>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/landing.js"></script>
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html> 

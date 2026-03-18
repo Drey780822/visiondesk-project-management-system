@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Dev Clarifications</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Developer</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header"><div class="card-title">Request Clarification</div></div>
+					<div class="card-body">
+						<form class="form-grid">
+							<div class="field"><label class="label">Task</label><input class="input" placeholder="Which task?" /></div>
+							<div class="field"><label class="label">Priority</label><select class="select"><option>Low</option><option>Normal</option><option>Urgent</option></select></div>
+							<div class="field" style="grid-column:1/-1"><label class="label">Details</label><textarea class="textarea" placeholder="Describe the confusion or missing info"></textarea></div>
+							<div style="grid-column:1/-1"><button class="btn primary">Send to Admin</button></div>
+						</form>
+					</div>
+				</div>
+				<div class="card mt-16"><div class="card-header"><div class="card-title">My Clarification Requests</div></div><div class="card-body"><table class="table"><thead><tr><th>Task</th><th>Status</th><th>Response</th><th>Updated</th></tr></thead><tbody><tr><td>Checkout flow</td><td><span class="badge info">Waiting</span></td><td>-</td><td>—</td></tr><tr><td>API 429 Handling</td><td><span class="badge success">Answered</span></td><td>Use backoff strategy</td><td>Today</td></tr></tbody></table></div></div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.developer);</script>
+</body>
+</html> 

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Manager Login • T&T VirtualDesk</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body class="app-shell">
+	<header class="navbar">
+		<div class="brand"><div class="logo"></div> Manager Login</div>
+		<div class="actions"></div>
+	</header>
+	<div class="main">
+		<aside class="sidebar"></aside>
+		<main class="content">
+			<div class="card" style="max-width:520px;margin:40px auto;">
+				<div class="card-header"><div class="card-title">Sign in as Manager</div></div>
+				<div class="card-body">
+					<div class="form-grid">
+						<div class="field" style="grid-column: 1 / -1;">
+							<label class="label">Name</label>
+							<input class="input" id="name" placeholder="Jane Manager" />
+						</div>
+						<button class="btn primary" id="loginBtn" style="grid-column: 1 / -1;">Sign In</button>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script>
+	(function(){
+		const { login, ROLES, redirectToRoleHome } = window.Auth || {};
+		document.getElementById('loginBtn')?.addEventListener('click', function(){
+			const name = document.getElementById('name').value || 'Manager';
+			login(ROLES.manager, { name });
+			redirectToRoleHome();
+		});
+	})();
+	</script>
+</body>
+</html>
+

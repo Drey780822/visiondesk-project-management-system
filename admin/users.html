@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Admin Users</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Admin</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header">
+						<div class="card-title">User Management</div>
+						<div class="toolbar">
+							<button class="btn primary">Add User</button>
+							<div class="search"><span class="text-muted">🔎</span><input class="input" placeholder="Search users" /></div>
+							<select class="select"><option>All Roles</option><option>Admin</option><option>Developer</option><option>Client</option></select>
+						</div>
+					</div>
+					<div class="card-body">
+						<div class="table-wrap">
+							<table class="table">
+								<thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+								<tbody>
+									<tr><td>Admin User</td><td>admin@ttvd.com</td><td><span class="badge">Admin</span></td><td><span class="badge success">Active</span></td><td class="text-right"><div class="dropdown"><button class="btn icon" data-dropdown-toggle>⋯</button><div class="dropdown-menu"><a href="#">Edit</a><a href="#">Suspend</a><a href="#" class="text-danger">Delete</a></div></div></td></tr>
+									<tr><td>Dev User</td><td>dev@ttvd.com</td><td><span class="badge">Developer</span></td><td><span class="badge success">Active</span></td><td class="text-right"><div class="dropdown"><button class="btn icon" data-dropdown-toggle>⋯</button><div class="dropdown-menu"><a href="#">Edit</a><a href="#">Suspend</a><a href="#" class="text-danger">Delete</a></div></div></td></tr>
+									<tr><td>Client A</td><td>client@company.com</td><td><span class="badge">Client</span></td><td><span class="badge warning">Pending</span></td><td class="text-right"><div class="dropdown"><button class="btn icon" data-dropdown-toggle>⋯</button><div class="dropdown-menu"><a href="#">Approve</a><a href="#">Suspend</a><a href="#" class="text-danger">Delete</a></div></div></td></tr>
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.admin);</script>
+</body>
+</html> 

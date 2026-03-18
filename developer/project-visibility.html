@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Dev Project Visibility</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Developer</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header"><div class="card-title">Project Overview</div></div>
+					<div class="card-body grid">
+						<div class="card"><div class="card-header"><div class="card-title">Website Revamp</div></div><div class="card-body"><div class="progress"><div class="bar" style="width:62%"></div></div><div class="text-muted mt-8">62% complete</div></div></div>
+						<div class="card"><div class="card-header"><div class="card-title">Mobile App</div></div><div class="card-body"><div class="progress"><div class="bar" style="width:38%"></div></div><div class="text-muted mt-8">38% complete</div></div></div>
+					</div>
+				</div>
+				<div class="card mt-16"><div class="card-header"><div class="card-title">Milestones</div></div><div class="card-body"><div class="gantt"><div class="row"><div class="cell">Website Revamp</div><div class="cell bars"><div class="bar" style="left:5%;width:28%"></div><div class="bar" style="left:36%;width:15%"></div></div></div><div class="row"><div class="cell">Mobile App</div><div class="cell bars"><div class="bar" style="left:12%;width:22%"></div><div class="bar" style="left:38%;width:20%"></div></div></div></div></div></div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>Shell.initRolePage(Auth.ROLES.developer);</script>
+</body>
+</html> 

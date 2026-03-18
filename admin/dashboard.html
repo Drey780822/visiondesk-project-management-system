@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Admin Dashboard</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Admin</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="grid cols-3">
+					<div class="card float-in">
+						<div class="card-header"><div class="card-title">Overall Progress</div></div>
+						<div class="card-body">
+							<canvas id="progressPie" width="320" height="180"></canvas>
+						</div>
+					</div>
+					<div class="card float-in">
+						<div class="card-header"><div class="card-title">Open Tasks by Status</div></div>
+						<div class="card-body"><canvas id="tasksBar" width="320" height="180"></canvas></div>
+					</div>
+					<div class="card float-in">
+						<div class="card-header"><div class="card-title">Velocity</div></div>
+						<div class="card-body"><canvas id="velocityLine" width="320" height="180"></canvas></div>
+					</div>
+				</div>
+
+				<div class="grid cols-2 mt-16">
+					<div class="card">
+						<div class="card-header"><div class="card-title">Notifications</div></div>
+						<div class="card-body">
+							<div class="toolbar mb-12">
+								<button class="btn" data-sidebar-toggle>Toggle Menu</button>
+								<div class="search"><span class="text-muted">🔎</span><input class="input" placeholder="Search notifications" /></div>
+							</div>
+							<div class="grid">
+								<div class="badge info">Build completed for Release 1.2</div>
+								<div class="badge warning">Deadline approaching: API Refactor</div>
+								<div class="badge success">Client approved Milestone Alpha</div>
+							</div>
+						</div>
+					</div>
+					<div class="card">
+						<div class="card-header"><div class="card-title">Workload Overview</div></div>
+						<div class="card-body">
+							<div class="progress"><div class="bar" style="width:64%"></div></div>
+							<div class="text-muted mt-8">64% capacity utilized</div>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/charts.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>
+		Shell.initRolePage(Auth.ROLES.admin);
+		Charts.pieChart(document.getElementById('progressPie'), [
+			{ label: 'Not Started', value: 8 },
+			{ label: 'In Progress', value: 14 },
+			{ label: 'Blocked', value: 3 },
+			{ label: 'Completed', value: 21 },
+		]);
+		Charts.barChart(document.getElementById('tasksBar'), [
+			{ label: 'NS', value: 8 }, { label: 'IP', value: 14 }, { label: 'BL', value: 3 }, { label: 'CP', value: 21 }
+		]);
+		Charts.lineChart(document.getElementById('velocityLine'), [
+			{ x: 1, value: 5 }, { x: 2, value: 7 }, { x: 3, value: 9 }, { x: 4, value: 12 }, { x: 5, value: 11 }
+		]);
+	</script>
+</body>
+</html> 

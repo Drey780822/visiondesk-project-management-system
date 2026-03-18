@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Manager • Projects</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body class="app-shell">
+	<header class="navbar">
+		<div class="brand"><div class="logo"></div> Projects</div>
+		<div class="actions"></div>
+	</header>
+	<div class="main">
+		<aside class="sidebar"></aside>
+		<main class="content">
+			<div class="toolbar">
+				<div class="search"><input class="input" placeholder="Search projects" /></div>
+				<button class="btn primary" id="newProjectBtn">New Project</button>
+			</div>
+			<div class="mt-12 card">
+				<div class="card-header"><div class="card-title">Projects</div></div>
+				<div class="card-body">
+					<table class="table">
+						<thead><tr><th>Name</th><th>Owner</th><th>Status</th><th>Actions</th></tr></thead>
+						<tbody id="projectsTbody">
+							<tr><td>Alpha</td><td>Jane</td><td><span class="badge success">On Track</span></td><td><button class="btn ghost">Open</button></td></tr>
+							<tr><td>Beta</td><td>John</td><td><span class="badge warning">At Risk</span></td><td><button class="btn ghost">Open</button></td></tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</main>
+	</div>
+	<div class="modal-backdrop" id="projectModal">
+		<div class="modal">
+			<div class="modal-header"><div class="card-title">Create Project</div><button class="btn ghost" id="closeModal">✕</button></div>
+			<div class="modal-body">
+				<div class="form-grid">
+					<div class="field" style="grid-column:1/-1"><label class="label">Project name</label><input class="input" id="pname" placeholder="New Project" /></div>
+					<div class="field"><label class="label">Owner</label><input class="input" id="powner" placeholder="Owner name" /></div>
+					<div class="field"><label class="label">Status</label><select class="select" id="pstatus"><option>On Track</option><option>At Risk</option><option>Off Track</option></select></div>
+				</div>
+			</div>
+			<div class="modal-footer"><button class="btn ghost" id="cancelModal">Cancel</button><button class="btn primary" id="saveProject">Save</button></div>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>
+	(function(){
+		const { ROLES } = window.Auth || {};
+		window.Shell?.initRolePage(ROLES.manager);
+		const backdrop = document.getElementById('projectModal');
+		function open(){ backdrop.style.display='flex'; setTimeout(()=>backdrop.firstElementChild.classList.add('open')) }
+		function close(){ backdrop.firstElementChild.classList.remove('open'); setTimeout(()=>backdrop.style.display='none', 150) }
+		document.getElementById('newProjectBtn')?.addEventListener('click', open);
+		document.getElementById('closeModal')?.addEventListener('click', close);
+		document.getElementById('cancelModal')?.addEventListener('click', close);
+		document.getElementById('saveProject')?.addEventListener('click', function(){
+			const name = document.getElementById('pname').value || 'Untitled';
+			const owner = document.getElementById('powner').value || 'Unassigned';
+			const status = document.getElementById('pstatus').value || 'On Track';
+			const tr = document.createElement('tr');
+			tr.innerHTML = `<td>${name}</td><td>${owner}</td><td><span class="badge">${status}</span></td><td><button class="btn ghost">Open</button></td>`;
+			document.getElementById('projectsTbody').appendChild(tr);
+			close();
+		});
+	})();
+	</script>
+</body>
+</html>
+

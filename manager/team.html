@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Manager • Team</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body class="app-shell">
+	<header class="navbar">
+		<div class="brand"><div class="logo"></div> Team</div>
+		<div class="actions"></div>
+	</header>
+	<div class="main">
+		<aside class="sidebar"></aside>
+		<main class="content">
+			<div class="grid cols-2">
+				<div class="card"><div class="card-header"><div class="card-title">Members</div></div><div class="card-body"><ul class="nav-list"><li><a href="#">Jane • Lead</a></li><li><a href="#">John • Developer</a></li><li><a href="#">Sam • QA</a></li></ul></div></div>
+				<div class="card"><div class="card-header"><div class="card-title">Coordination Notes</div></div><div class="card-body"><textarea class="textarea" placeholder="Standup notes, blockers, priorities..."></textarea></div></div>
+			</div>
+		</main>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>window.Shell?.initRolePage(window.Auth?.ROLES.manager);</script>
+</body>
+</html>
+

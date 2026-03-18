@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Admin Reports</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Admin</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header">
+						<div class="card-title">Analytics</div>
+						<div class="toolbar">
+							<select class="select"><option>Last 30 days</option><option>Last quarter</option></select>
+							<select class="select"><option>All Projects</option></select>
+							<button class="btn">Export CSV</button>
+						</div>
+					</div>
+					<div class="card-body">
+						<div class="grid cols-3">
+							<div class="card"><div class="card-header"><div class="card-title">Completion Rate</div></div><div class="card-body"><canvas id="c1" width="320" height="160"></canvas></div></div>
+							<div class="card"><div class="card-header"><div class="card-title">Workload</div></div><div class="card-body"><canvas id="c2" width="320" height="160"></canvas></div></div>
+							<div class="card"><div class="card-header"><div class="card-title">Throughput</div></div><div class="card-body"><canvas id="c3" width="320" height="160"></canvas></div></div>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/charts.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>
+		Shell.initRolePage(Auth.ROLES.admin);
+		Charts.pieChart(document.getElementById('c1'), [{label:'Done',value:72},{label:'Remaining',value:28}]);
+		Charts.barChart(document.getElementById('c2'), [{label:'Dev A',value:12},{label:'Dev B',value:7},{label:'Dev C',value:15}]);
+		Charts.lineChart(document.getElementById('c3'), [{x:1,value:5},{x:2,value:9},{x:3,value:8},{x:4,value:12},{x:5,value:11}]);
+	</script>
+</body>
+</html> 

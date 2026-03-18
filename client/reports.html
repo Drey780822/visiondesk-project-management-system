@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>T&T VirtualDesk • Client Reports</title>
+	<link rel="stylesheet" href="/shared/css/styles.css" />
+</head>
+<body>
+	<div class="app-shell">
+		<header class="navbar">
+			<div class="brand"><div class="logo"></div> T&T VirtualDesk <span class="text-muted">Client</span></div>
+			<div class="actions"></div>
+		</header>
+		<div class="main">
+			<aside class="sidebar"></aside>
+			<main class="content">
+				<div class="card">
+					<div class="card-header"><div class="card-title">Reports</div><div class="toolbar"><select class="select"><option>Last 30 days</option><option>Last quarter</option></select><button class="btn">Download PDF</button></div></div>
+					<div class="card-body">
+						<div class="grid cols-2">
+							<div class="card"><div class="card-header"><div class="card-title">Milestone Progress</div></div><div class="card-body"><canvas id="r1" width="360" height="160"></canvas></div></div>
+							<div class="card"><div class="card-header"><div class="card-title">Past Reports</div></div><div class="card-body"><div class="grid"><a class="btn ghost" href="#">Report - Aug</a><a class="btn ghost" href="#">Report - Sep</a></div></div></div>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+	<script src="/shared/js/core.js"></script>
+	<script src="/shared/js/auth.js"></script>
+	<script src="/shared/js/ui.js"></script>
+	<script src="/shared/js/charts.js"></script>
+	<script src="/shared/js/shell.js"></script>
+	<script>
+		Shell.initRolePage(Auth.ROLES.client);
+		Charts.barChart(document.getElementById('r1'), [{label:'Design',value:100},{label:'Dev',value:55},{label:'QA',value:20}]);
+	</script>
+</body>
+</html> 
